@@ -1,7 +1,7 @@
 package com.serilum.villagerdeathmessages;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.villagerdeathmessages.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.villagerdeathmessages.neoforge.events.NeoForgeVillagerEvent;
 import com.serilum.villagerdeathmessages.util.Reference;

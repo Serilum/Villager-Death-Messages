@@ -1,8 +1,8 @@
 package com.serilum.villagerdeathmessages.events;
 import net.minecraft.network.chat.Component;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 
-import com.natamus.collective.functions.EntityFunctions;
+import com.serilum.collective.functions.EntityFunctions;
 import com.serilum.villagerdeathmessages.config.ConfigHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.damagesource.DamageSource;
