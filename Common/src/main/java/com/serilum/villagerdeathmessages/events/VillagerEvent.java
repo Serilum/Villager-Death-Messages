@@ -14,8 +14,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class VillagerEvent {
-	public static void villagerDeath(Level world, Entity entity, DamageSource source) {
-		if (world.isClientSide()) {
+	public static void villagerDeath(Level level, Entity entity, DamageSource source) {
+		if (level.isClientSide()) {
 			return;
 		}
 		
@@ -33,7 +33,7 @@ public class VillagerEvent {
 		}
 		
 		boolean modded = false;
-		String prefix = "";
+		Component prefix = Component.empty();
 		
 		if (goname) {
 			modded = true;
@@ -42,20 +42,20 @@ public class VillagerEvent {
 			Villager villager = (Villager)entity;
 			VillagerData d = villager.getVillagerData();
 			VillagerProfession prof = d.profession().value();
-			
-			if (prof != null) {
-				String profession = prof.name().getString();
 
-				if (!profession.equals("Villager")) {
-					prefix = "A " + profession + " villager";
+			if (prof != null) {
+				Component profession = prof.name();
+
+				if (!d.profession().is(VillagerProfession.NONE)) {
+					prefix = Component.literal("A ").append(profession).append(" villager");
 					if (villager.hasCustomName()) {
-						prefix = villager.getName().getString() + " the " + profession;
+						prefix = villager.getName().copy().append(" the ").append(profession);
 					}
 				}
 				else {
-					prefix = "A villager";
+					prefix = Component.literal("A villager");
 					if (villager.hasCustomName()) {
-						prefix = villager.getName().getString();
+						prefix = villager.getName();
 					}
 				}
 			}
@@ -63,11 +63,11 @@ public class VillagerEvent {
 				modded = true;
 			}
 		}
-		
+
 		if (modded) {
-			prefix = "A special villager";
+			prefix = Component.literal("A special villager");
 			if (entity.hasCustomName()) {
-				prefix = entity.getName().getString();
+				prefix = entity.getName();
 			}
 		}
 		
@@ -93,6 +93,6 @@ public class VillagerEvent {
 			locationComponent = Component.translatable("collective.villagerdeathmessages.message.location", (int)loc.x, (int)loc.y, (int)loc.z);
 		}
 
-		MessageFunctions.broadcastTranslatableMessage(world, "collective.villagerdeathmessages.message.diedby", ChatFormatting.DARK_GREEN, prefix, locationComponent, imsourcename);
+		MessageFunctions.broadcastTranslatableMessage(level, "collective.villagerdeathmessages.message.diedby", ChatFormatting.DARK_GREEN, prefix, locationComponent, imsourcename);
 	}
 }
